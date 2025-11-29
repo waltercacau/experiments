@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Colors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        
+        .color-name {
+            font-size: 15vw;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="color-name"></div>
+    
+    <script>
+        const colors = [
+            { name: 'Red', bg: '#FF0000', text: '#FFFFFF' },
+            { name: 'Orange', bg: '#FF8C00', text: '#FFFFFF' },
+            { name: 'Yellow', bg: '#FFD700', text: '#000000' },
+            { name: 'Green', bg: '#00A000', text: '#FFFFFF' },
+            { name: 'Blue', bg: '#0066FF', text: '#FFFFFF' },
+            { name: 'Purple', bg: '#9932CC', text: '#FFFFFF' },
+            { name: 'Brown', bg: '#8B4513', text: '#FFFFFF' },
+            { name: 'Black', bg: '#000000', text: '#FFFFFF' },
+            { name: 'White', bg: '#FFFFFF', text: '#000000' },
+            { name: 'Pink', bg: '#FF69B4', text: '#FFFFFF' }
+        ];
+        
+        let currentIndex = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        const colorNameEl = document.querySelector('.color-name');
+        
+        function showColor(index) {
+            const color = colors[index];
+            document.body.style.backgroundColor = color.bg;
+            colorNameEl.textContent = color.name;
+            colorNameEl.style.color = color.text;
+        }
+        
+        function nextColor() {
+            currentIndex = (currentIndex + 1) % colors.length;
+            showColor(currentIndex);
+        }
+        
+        function previousColor() {
+            currentIndex = (currentIndex - 1 + colors.length) % colors.length;
+            showColor(currentIndex);
+        }
+        
+        // Touch events for swipe
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiped left - next color
+                    nextColor();
+                } else {
+                    // Swiped right - previous color
+                    previousColor();
+                }
+            }
+        }
+        
+        // Also support click/tap to advance
+        document.addEventListener('click', nextColor);
+        
+        // Keyboard support for testing on desktop
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextColor();
+            } else if (e.key === 'ArrowLeft') {
+                previousColor();
+            }
+        });
+        
+        // Initialize with first color
+        showColor(currentIndex);
+    </script>
+</body>
+</html>
+

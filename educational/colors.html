@@ -14,29 +14,14 @@
         body {
             width: 100vw;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             font-family: Arial, sans-serif;
             transition: background-color 0.3s ease;
             overflow: hidden;
             touch-action: pan-y;
         }
-        
-        .color-name {
-            font-size: 15vw;
-            font-weight: bold;
-            text-align: center;
-            padding: 20px;
-            border-radius: 20px;
-            background-color: rgba(255, 255, 255, 0.2);
-            user-select: none;
-        }
     </style>
 </head>
 <body>
-    <div class="color-name"></div>
-    
     <script>
         const colors = [
             { name: 'Red', bg: '#FF0000', text: '#FFFFFF' },
@@ -55,13 +40,9 @@
         let touchStartX = 0;
         let touchEndX = 0;
         
-        const colorNameEl = document.querySelector('.color-name');
-        
         function showColor(index) {
             const color = colors[index];
             document.body.style.backgroundColor = color.bg;
-            colorNameEl.textContent = color.name;
-            colorNameEl.style.color = color.text;
         }
         
         function nextColor() {
